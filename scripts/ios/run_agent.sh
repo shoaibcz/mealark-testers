@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# Test account from the TEST_LOGIN secret, appended to the brief at run time (never stored in the public repo)
+if [ -n "${TEST_LOGIN:-}" ]; then printf "
+
+## Test account (use it to sign in; do not create new accounts)
+%s
+" "$TEST_LOGIN" >> "$BRIEF"; fi
 # Simulator booted: checks blocked hosts, applies the persona's settings,
 # installs and launches the app, then hands the simulator to Claude Code.
 set -uo pipefail

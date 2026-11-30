@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# Test account from the TEST_LOGIN secret, appended to the brief at run time (never stored in the public repo)
+if [ -n "${TEST_LOGIN:-}" ]; then printf "
+
+## Test account (use it to sign in; do not create new accounts)
+%s
+" "$TEST_LOGIN" >> "$BRIEF"; fi
 # Runs inside android-emulator-runner once the emulator is up: checks that
 # blocked hosts are unreachable, applies the persona's phone settings,
 # installs the app and hands the emulator to Claude Code. The agent's output
