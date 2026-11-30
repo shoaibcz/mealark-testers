@@ -20,6 +20,9 @@ on:
       web_url:
         description: "Address of the site or web app for the web personas (https://...)"
         default: ""
+      account:
+        description: "Which test login the agents use: free (TEST_LOGIN secret) or premium (TEST_LOGIN_PREMIUM secret)"
+        default: free
       app_dir:
         description: App folder (where package.json is)
         default: demo-app
@@ -338,7 +341,7 @@ jobs:
           GEO: ${{ matrix.geo }}
           APP_ID: ${{ inputs.app_id }}
           BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
-          TEST_LOGIN: ${{ secrets.TEST_LOGIN }}
+          TEST_LOGIN: ${{ inputs.account == 'premium' && secrets.TEST_LOGIN_PREMIUM || secrets.TEST_LOGIN }}
           MODEL: ${{ inputs.model }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.LLM_API_KEY || '' }}
@@ -467,7 +470,7 @@ jobs:
           GEO: ${{ matrix.geo }}
           APP_ID: ${{ inputs.app_id }}
           BRIEF: ${{ inputs.bug_report != '' && inputs.brief == 'AGENT_BRIEF.md' && 'briefs/reproduce.md' || inputs.brief }}
-          TEST_LOGIN: ${{ secrets.TEST_LOGIN }}
+          TEST_LOGIN: ${{ inputs.account == 'premium' && secrets.TEST_LOGIN_PREMIUM || secrets.TEST_LOGIN }}
           MODEL: ${{ inputs.model }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}

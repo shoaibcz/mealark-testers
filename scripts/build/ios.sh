@@ -41,6 +41,8 @@ else build_args || exit 1; case "$FW" in
     # Flutter only builds debug for the Simulator; it runs standalone there
     # MealArk: no committed Podfile.lock, so run pod install first (as Codemagic does)
     q flutter pub get || fail
+    # MealArk: wire the widget extension into the Xcode project first, exactly like codemagic.yaml
+    [ -f ios/scripts/setup_widget_extension.rb ] && { (cd ios && q ruby scripts/setup_widget_extension.rb) || fail; }
     [ -f ios/Podfile ] && { q flutter precache --ios && (cd ios && q pod install --repo-update) || fail; }
     q flutter build ios --simulator --debug ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"} || fail
     OUT=$(find build/ios/iphonesimulator -maxdepth 1 -name '*.app' | head -1) ;;
