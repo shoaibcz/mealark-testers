@@ -39,7 +39,10 @@ else build_args || exit 1; case "$FW" in
   flutter)
     . "$ROOT/scripts/build/flutter_sdk.sh"; flutter_sdk || fail
     # Flutter only builds debug for the Simulator; it runs standalone there
-    q flutter pub get && q flutter build ios --simulator --debug ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"} || fail
+    # MealArk: no committed Podfile.lock, so run pod install first (as Codemagic does)
+    q flutter pub get || fail
+    [ -f ios/Podfile ] && { (cd ios && q pod install --repo-update) || fail; }
+    q flutter build ios --simulator --debug ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"} || fail
     OUT=$(find build/ios/iphonesimulator -maxdepth 1 -name '*.app' | head -1) ;;
   expo)
     npm_install; q env CI=1 npx expo prebuild --platform ios --no-install || fail
