@@ -80,8 +80,10 @@ with a screenshot:
 2. Home screen: does everything fit and read well at your text size and language?
 3. Every place with an "Upgrade" or "Go Premium" button: Saved, Grocery list, Cooking assistant,
    Profile, Settings, Preferences. Is the button present, the same style everywhere (gold Pro look),
-   and does it open the Premium screen? Does the account already show as Premium, and if so,
-   do the locked places correctly look unlocked?
+   and does it open the Premium screen / purchase sheet (only check it opens, then close it)?
+   The test account may be FREE: then every locked feature must show an Upgrade button, and none
+   may be missing. If the account turns out to be Premium, check the locked places look unlocked.
+   List every screen where you looked for an Upgrade button and whether you found one.
 4. Back buttons: does the back arrow exist and work on every screen you open?
 5. Meal plan: open a day, open a recipe, save a recipe, find it again in Saved.
 6. Grocery list: add, check off and remove an item.
